@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jarvis-local-assistant"
+version = "0.1.0"
+description = "Atomic Agents local AI assistant scaffold"
+requires-python = ">=3.10"
+dependencies = [
+  "google-api-python-client==2.193.0",
+  "google-auth-oauthlib==1.2.3",
+  "google-generativeai==0.8.5",
+  "python-dotenv==1.0.1",
+  "python-telegram-bot==21.7",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest==8.3.5",
+]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

@@ -1,0 +1,19 @@
+[Unit]
+Description=Jarvis Local Assistant (Atomic Agents)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=<JARVIS_USER>
+Group=<JARVIS_GROUP>
+WorkingDirectory=/opt/jarvis
+EnvironmentFile=/opt/jarvis/.env
+ExecStart=/opt/jarvis/.venv/bin/python -m jarvis.main
+Restart=always
+RestartSec=10
+TimeoutStopSec=30
+KillSignal=SIGINT
+
+[Install]
+WantedBy=multi-user.target
